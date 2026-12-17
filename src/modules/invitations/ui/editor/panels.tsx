@@ -64,7 +64,7 @@ function HostsFields({ doc, apply, errorFor, eventType }: PanelProps & { eventTy
   return (
     <>
       <TextField
-        label="¿De quién es la fiesta?"
+        label={eventType === "otro" ? "¿Quién organiza el evento?" : "¿De quién es la fiesta?"}
         placeholder={hostsPlaceholder[eventType] ?? "Nombre"}
         value={doc.details.event.hosts}
         max={60}
@@ -74,7 +74,7 @@ function HostsFields({ doc, apply, errorFor, eventType }: PanelProps & { eventTy
       <TextField
         label="Título del evento"
         hint="Aparece al compartir el enlace por WhatsApp."
-        placeholder={eventType === "casamiento" ? "Nos casamos" : "Mis 15"}
+        placeholder={eventType === "otro" ? "Asado del domingo" : eventType === "casamiento" ? "Nos casamos" : "Mis 15"}
         value={doc.details.event.title}
         max={60}
         error={errorFor("details.event.title")}

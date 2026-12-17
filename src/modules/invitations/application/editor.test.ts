@@ -4,6 +4,7 @@ import { seedDevData } from "@/shared/lib/dev-fixtures";
 import { mainDateFor, splitLocal } from "../domain/draft";
 import { createMemoryEditorRepository } from "../infrastructure/memory-editor-repository";
 import { createMemoryInvitationReader } from "../infrastructure/memory-invitation-reader";
+import { initialInvitationConfig } from "../infrastructure/supabase-drafts";
 import { getInvitationForEditor, publishInvitation, saveDraft, type EditorDeps, type EditorRecord } from "./editor";
 
 let db: MemoryDb;
@@ -56,6 +57,19 @@ describe("saveDraft", () => {
 });
 
 describe("publishInvitation", () => {
+  it.each(["sobremesa", "escapada"])("publica un evento casual con %s en el plan Gratis", async (templateId) => {
+    const rec = await open("inv-boda");
+    db.events.get(rec.eventId)!.type = "otro";
+    const config = initialInvitationConfig(templateId);
+    const draft = { ...rec.draft, config };
+
+    const result = await publishInvitation({ invitationId: rec.invitationId, baseVersion: rec.draftVersion, draft }, deps);
+    expect(result.ok).toBe(true);
+    expect((await open("inv-boda")).published?.config).toEqual(config);
+    expect(config.blocks.find((block) => block.type === "schedule")?.props.items)
+      .toEqual(templateId === "escapada" ? [] : undefined);
+  });
+
   it("deja probar una plantilla premium en el borrador y exige plan Completo al publicar", async () => {
     const rec = await open("inv-boda");
     const config = { ...(rec.draft.config as object), templateId: "gala", paletteId: "champagne", fontPairId: "elegante" };

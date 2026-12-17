@@ -27,12 +27,20 @@ async function Preview({ params }: Pick<PageProps<"/plantillas/[templateId]">, "
   const template = findTemplate(templateId);
   if (!template) notFound();
   const config = initialInvitationConfig(template.id);
+  const itinerary = config.blocks.find((block) => block.type === "schedule");
+  if (itinerary) {
+    itinerary.props.items = [
+      { time: "08:30", label: "Nos encontramos en la terminal" },
+      { time: "11:00", label: "Llegada a las sierras" },
+      { time: "13:00", label: "Almuerzo en el pueblo" },
+    ];
+  }
 
   return (
     <main className="flex-1 bg-lila/35">
       <header className="sticky top-0 z-10 border-b border-[#310e38]/10 bg-[#fff8f4]/95 px-4 py-4 backdrop-blur-md sm:px-7">
         <div className="mx-auto grid max-w-5xl grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 sm:grid-cols-[1fr_auto_1fr]">
-          <Link href="/plantillas" className="text-sm font-semibold text-[#310e38] hover:text-violeta">← Plantillas</Link>
+          <Link href={template.occasion === "casual" ? "/plantillas#eventos-casuales" : "/plantillas"} className="text-sm font-semibold text-[#310e38] hover:text-violeta">← Plantillas</Link>
           <p className="col-start-1 row-start-2 text-sm font-semibold text-[#310e38] sm:col-start-2 sm:row-start-1">{template.name} · {template.premium ? "Plan Completo" : "Gratis"}</p>
           <Link href={withTemplate("/mis-eventos", template.id)} className={`${platformButton} col-start-2 row-span-2 row-start-1 justify-self-end text-sm sm:col-start-3 sm:row-span-1`}>Usar este diseño</Link>
           {template.premium && (

@@ -15,6 +15,11 @@ const occasions = [
   { label: "Casamiento", template: templates.noche },
 ];
 
+const casualPlans = [
+  { template: templates.sobremesa, description: "Para comidas, asados y juntadas." },
+  { template: templates.escapada, description: "Para viajes cortos y salidas en grupo." },
+];
+
 export default function Home() {
   return (
     <>
@@ -49,6 +54,28 @@ function Landing() {
             </li>
           ))}
         </ul>
+      </section>
+      <section id="eventos-casuales" aria-labelledby="casual-title" className={styles.casual}>
+        <div className={styles.casualInner}>
+          <div className={styles.casualIntro}>
+            <h2 id="casual-title">Eventos casuales</h2>
+            <p>Mandá un solo enlace con la hora y el lugar, y enterate de quién se suma.</p>
+          </div>
+          <ul className={styles.casualPlans}>
+            {casualPlans.map(({ template, description }) => (
+              <li key={template.id}>
+                <Link href={`/plantillas/${template.id}`} className={styles.casualCard}>
+                  <TemplateThumbnail template={template} className="aspect-[5/6] rounded-xl" />
+                  <div>
+                    <h3>{template.name}</h3>
+                    <p>{description}</p>
+                  </div>
+                  <ArrowUpRight size={20} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
       <div className={styles.story}>
         <section id="como-funciona" className={styles.layout} data-motion="edit">
@@ -130,6 +157,7 @@ function Footer() {
           <div>
             <h2>Invitaciones</h2>
             <Link href="/plantillas">Plantillas</Link>
+            <Link href="#eventos-casuales">Eventos casuales</Link>
             <Link href="#como-funciona">Cómo funciona</Link>
             <Link href="#privacidad">Tipos de evento</Link>
           </div>

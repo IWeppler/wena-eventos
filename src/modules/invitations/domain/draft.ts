@@ -88,7 +88,7 @@ export const PublishDetailsSchema = z
   .object({
     event: z.object({
       title: z.string().trim().min(1, "Escribí el título del evento.").max(60, "Usá hasta 60 caracteres."),
-      hosts: z.string().trim().min(1, "Escribí de quién es la fiesta.").max(60, "Usá hasta 60 caracteres."),
+      hosts: z.string().trim().min(1, "Escribí el nombre de quien organiza el evento.").max(60, "Usá hasta 60 caracteres."),
     }),
     invitation: z.object({
       name: z.string().trim().min(1, "Poné un nombre a la invitación, por ejemplo Cena.").max(40, "Usá hasta 40 caracteres."),

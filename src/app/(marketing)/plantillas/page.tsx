@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { templates } from "@/modules/templates";
@@ -12,11 +12,14 @@ export default function TemplatesPage() {
   const designs = Object.values(templates).map((entry) => ({
     id: entry.id,
     premium: Boolean(entry.premium),
+    casual: entry.occasion === "casual",
     card: (
       <Link href={`/plantillas/${entry.id}`} className="design-card">
         <TemplateThumbnail template={entry} className="aspect-[5/6] rounded-xl" />
         <div className="flex items-center justify-between gap-1 px-1 pt-3">
-          <h2 className="text-lg font-bold tracking-tight sm:text-2xl">{entry.name}</h2>
+          {entry.occasion === "casual"
+            ? <h3 className="text-lg font-bold tracking-tight sm:text-2xl">{entry.name}</h3>
+            : <h2 className="text-lg font-bold tracking-tight sm:text-2xl">{entry.name}</h2>}
           <ArrowUpRight size={18} aria-hidden />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 px-1 pb-1 pt-1">

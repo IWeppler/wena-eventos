@@ -1,21 +1,27 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { blockDefaults, CURRENT_SCHEMA_VERSION, resolveTheme, type InvitationConfig } from "@/modules/templates";
+import { blockDefaults, CURRENT_SCHEMA_VERSION, resolveTheme, type Block, type InvitationConfig } from "@/modules/templates";
 import type { EventPlan, EventType } from "@/modules/events";
 import { getInvitationForEditor, saveDraft, type InvitationEditorRepository } from "../application/editor";
 import { DraftEnvelopeSchema, detailsFromRows } from "../domain/draft";
 
 export function initialInvitationConfig(templateId = "moderna"): InvitationConfig {
   const { template } = resolveTheme({ templateId, paletteId: "", fontPairId: "" });
+  const isTrip = template.id === "escapada";
+  const blocks: Block[] = [
+    { id: "portada", type: "cover", enabled: true, props: blockDefaults.cover },
+    { id: "ubicacion", type: "location", enabled: true, props: isTrip ? { title: "Punto de encuentro" } : blockDefaults.location },
+  ];
+  if (isTrip) {
+    blocks.push({ id: "itinerario", type: "schedule", enabled: true, props: { title: "Plan del viaje", items: [] } });
+  }
+  blocks.push({ id: "rsvp", type: "rsvp", enabled: true, props: blockDefaults.rsvp });
+
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
     templateId: template.id,
     paletteId: template.defaultPaletteId,
     fontPairId: template.defaultFontPairId,
-    blocks: [
-      { id: "portada", type: "cover", enabled: true, props: blockDefaults.cover },
-      { id: "ubicacion", type: "location", enabled: true, props: blockDefaults.location },
-      { id: "rsvp", type: "rsvp", enabled: true, props: blockDefaults.rsvp },
-    ],
+    blocks,
   };
 }
 

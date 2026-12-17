@@ -20,6 +20,7 @@ export type TemplateDefinition = {
   name: string;
   premium?: boolean;
   artwork?: string;
+  occasion?: "casual";
   palettes: Record<string, Palette>;
   fontPairs: Record<string, FontPair>;
   defaultPaletteId: string;
@@ -127,7 +128,25 @@ const noche: TemplateDefinition = {
   },
 };
 
-export const templates: Record<string, TemplateDefinition> = { moderna, noche, ribera, botanica, editorial, postal, medianoche, gala };
+const sobremesa: TemplateDefinition = {
+  id: "sobremesa", name: "Sobremesa", occasion: "casual", artwork: "/assets/plantillas/sobremesa.webp",
+  defaultPaletteId: "limon", defaultFontPairId: "botanica", fontPairs,
+  palettes: {
+    limon: { label: "Limón", bg: "#f7e6ad", surface: "#fff6d6", text: "#382a17", muted: "#624e2e", accent: "#714326", accentText: "#ffffff" },
+    tomate: { label: "Tomate", bg: "#f7d5c8", surface: "#fff4e9", text: "#472820", muted: "#714b3f", accent: "#a2362c", accentText: "#ffffff" },
+  },
+};
+
+const escapada: TemplateDefinition = {
+  id: "escapada", name: "Escapada", occasion: "casual", artwork: "/assets/plantillas/escapada.webp",
+  defaultPaletteId: "aire", defaultFontPairId: "geometrica", fontPairs,
+  palettes: {
+    aire: { label: "Aire libre", bg: "#dce5f7", surface: "#f4f6ff", text: "#202e47", muted: "#465672", accent: "#2d4c75", accentText: "#ffffff" },
+    sendero: { label: "Sendero", bg: "#e3ead6", surface: "#f7f8ed", text: "#263729", muted: "#52614a", accent: "#3c6046", accentText: "#ffffff" },
+  },
+};
+
+export const templates: Record<string, TemplateDefinition> = { moderna, noche, ribera, botanica, editorial, postal, medianoche, gala, sobremesa, escapada };
 
 export function findTemplate(id: unknown): TemplateDefinition | undefined {
   return typeof id === "string" && Object.hasOwn(templates, id) ? templates[id] : undefined;

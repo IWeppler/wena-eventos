@@ -207,7 +207,7 @@ export function InvitationEditor(props: InvitationEditorProps) {
 
   const panelTitle =
     activePanel?.kind === "details"
-      ? "Datos de la fiesta"
+      ? "Datos del evento"
       : activePanel?.kind === "design"
         ? "Diseño"
         : activePanel?.kind === "sections"
@@ -482,7 +482,7 @@ function issueSection(path: string, blocks: Block[]): string {
   const block = blockForIssue(path, blocks);
   if (block) return blockCatalog[block.type].label;
   if (path.startsWith("details.invitation.rsvp")) return blockCatalog.rsvp.label;
-  return "Datos de la fiesta";
+  return "Datos del evento";
 }
 
 // ---------- Piezas ----------

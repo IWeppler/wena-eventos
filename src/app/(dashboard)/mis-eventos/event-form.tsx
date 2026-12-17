@@ -14,6 +14,9 @@ import { createEvent } from "./actions";
 export function EventForm({ initialId, requestId }: { initialId?: string; requestId: string }) {
   const [templateId, setTemplateId] = useState(initialId ?? "moderna");
   const selectedTemplate = initialId ? templates[templateId] : undefined;
+  const titlePlaceholder = selectedTemplate?.id === "escapada"
+    ? "Ej. Finde en las sierras"
+    : selectedTemplate?.occasion === "casual" ? "Ej. Asado del domingo" : undefined;
   const form = (
     <section id="nuevo-evento" className="studio-paper scroll-mt-6 p-5 sm:p-7">
       {selectedTemplate ? (
@@ -27,14 +30,14 @@ export function EventForm({ initialId, requestId }: { initialId?: string; reques
       <PlatformForm action={createEvent} label={selectedTemplate ? "Crear borrador" : "Crear evento"}>
         <input type="hidden" name="requestId" value={requestId} />
         <label className="text-sm font-medium">Nombre del evento
-          <input name="title" className={platformInput} maxLength={60} required />
+          <input name="title" className={platformInput} placeholder={titlePlaceholder} maxLength={60} required />
         </label>
         <div>
           <label htmlFor="new-event-type" className="text-sm font-medium">Tipo de evento</label>
           <Select name="type" defaultValue="otro" required>
             <SelectTrigger id="new-event-type"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="otro">Otro</SelectItem>
+              <SelectItem value="otro">Casual u otro</SelectItem>
               <SelectItem value="quince">Quince años</SelectItem>
               <SelectItem value="cumpleanos">Cumpleaños</SelectItem>
               <SelectItem value="casamiento">Casamiento</SelectItem>

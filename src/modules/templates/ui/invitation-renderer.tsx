@@ -81,7 +81,7 @@ function BlockView({ block, data, rsvpSlot, template, preview }: { block: Block;
   switch (block.type) {
     case "cover":
       return (
-        <InvitationCover layout={template.id} artwork={template.artwork} title={data.hosts ?? data.title}
+        <InvitationCover layout={template.id} artwork={template.artwork} title={template.occasion === "casual" ? data.title : data.hosts ?? data.title}
           startsAt={data.startsAt} kicker={block.props.kicker} message={block.props.message} />
       );
 

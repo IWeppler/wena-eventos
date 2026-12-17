@@ -1,0 +1,2 @@
+export const platformInput = "mt-1.5 w-full rounded-xl border border-lila-borde bg-white px-3.5 py-2.5 text-base text-tinta outline-none focus:border-violeta focus:ring-4 focus:ring-violeta/15";
+export const platformButton = "rounded-full bg-[#310e38] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#58215e] disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violeta";
